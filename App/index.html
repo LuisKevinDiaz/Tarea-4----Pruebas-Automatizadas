@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Control de Equipos</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="contenedor">
+    <section id="vista-login" class="tarjeta">
+      <h1>Control de Equipos</h1>
+      <p class="subtitulo">Inicia sesión para administrar el inventario</p>
+      <form id="form-login" novalidate>
+        <label for="login-usuario">Usuario</label>
+        <input id="login-usuario" type="text" placeholder="Ej: admin">
+
+        <label for="login-clave">Clave</label>
+        <input id="login-clave" type="password" placeholder="Ingresa tu clave">
+
+        <p id="login-error" class="mensaje error oculto"></p>
+        <button id="btn-login" type="submit">Entrar</button>
+      </form>
+    </section>
+
+    <section id="vista-app" class="oculto">
+      <header class="barra-superior">
+        <div>
+          <h1>Inventario de Equipos</h1>
+          <span id="usuario-activo" class="etiqueta"></span>
+        </div>
+        <button id="btn-logout" class="btn-secundario" type="button">Cerrar sesión</button>
+      </header>
+
+      <section class="tarjeta">
+        <h2 id="titulo-formulario">Registrar equipo</h2>
+        <form id="form-equipo" novalidate>
+          <input id="equipo-id" type="hidden">
+
+          <div class="fila-campos">
+            <div>
+              <label for="equipo-nombre">Nombre del equipo</label>
+              <input id="equipo-nombre" type="text" placeholder="Ej: Switch QFX5100">
+            </div>
+            <div>
+              <label for="equipo-categoria">Categoría</label>
+              <select id="equipo-categoria">
+                <option value="Red">Red</option>
+                <option value="Computo">Computo</option>
+                <option value="Seguridad">Seguridad</option>
+                <option value="Otro">Otro</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="fila-campos">
+            <div>
+              <label for="equipo-serial">Serial</label>
+              <input id="equipo-serial" type="text" placeholder="Ej: SN-2026-01">
+            </div>
+            <div>
+              <label for="equipo-cantidad">Cantidad (1 - 999)</label>
+              <input id="equipo-cantidad" type="number" placeholder="Ej: 5">
+            </div>
+          </div>
+
+          <p id="form-error" class="mensaje error oculto"></p>
+          <p id="form-exito" class="mensaje exito oculto"></p>
+
+          <div class="acciones-form">
+            <button id="btn-guardar" type="submit">Guardar equipo</button>
+            <button id="btn-cancelar-edicion" type="button" class="btn-secundario oculto">Cancelar edición</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="tarjeta">
+        <div class="barra-lista">
+          <h2>Equipos registrados (<span id="contador-equipos">0</span>)</h2>
+          <input id="input-buscar" type="text" placeholder="Buscar por nombre, serial o categoría...">
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Categoría</th>
+              <th>Serial</th>
+              <th>Cantidad</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-body"></tbody>
+        </table>
+        <p id="mensaje-vacio" class="vacio oculto"></p>
+      </section>
+    </section>
+  </main>
+
+  <div id="modal-eliminar" class="modal oculto">
+    <div class="modal-contenido">
+      <h3>Confirmar eliminación</h3>
+      <p id="texto-modal-eliminar">¿Seguro que deseas eliminar este equipo?</p>
+      <div class="acciones-form">
+        <button id="btn-confirmar-eliminar" class="btn-peligro" type="button">Sí, eliminar</button>
+        <button id="btn-cancelar-eliminar" class="btn-secundario" type="button">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
